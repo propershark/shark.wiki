@@ -1,0 +1,94 @@
+RPCs:  ``topic(*args, **kwargs) -> return_type``
+Pubs:  ``event -> [args] {kwargs}``
+
+``defaults: { event: <type>, originator: <identifier> }``
+  The default list of keyword arguments ("kwargs"), passed along with every event that gets published. ``<type>`` is a type of event being published ("update", "activate", "arrival", etc.). ``<identifier>`` is the universally-unique identifier for the object that caused the event to occur.
+
+  For example, if vehicle ``vehicles.4001`` publishes an ``update`` event to a station, defaults would be the hash ``{ event: 'update', originator: 'vehicles.4001' }``.
+
+
+Vehicle Topics
+--------------
+
+``update -> [vehicle] {**defaults}``
+  | *heartbeat*
+  | Provides ``vehicle`` as a hash of new attributes for a Vehicle object. The attributes given in this hash will *always* be enough to create a new Vehicle from scratch.
+
+``activate -> [vehicle] {**defaults}``
+  | *once*
+  | Sent when a Vehicle becomes publicly visible. ``vehicle`` will be an attributes hash equivalent to that in the ``update`` event.
+
+``deactivate -> [vehicle] {**defaults}``
+  | *once*
+  | Sent when a Vehicle stops being publicly visible. ``vehicle`` will be an attributes hash equivalent to that in the ``update`` event.
+
+
+Station Topics
+--------------
+
+``update -> [station] {**defaults}``
+  | *heartbeat*
+  | Provides ``station`` as a hash of new attributes for a Station object. The attributes given in this hash will *always* be enough to create a new Station from scratch.
+
+``activate -> [station] {**defaults}``
+  | *once*
+  | Sent when a Station becomes publicly visible. ``station`` will be an attributes hash equivalent to that in the ``update`` event.
+
+``deactivate -> [station] {**defaults}``
+  | *once*
+  | Sent when a Station stops being publicly visible. ``station`` will be an attributes hash equivalent to that in the ``update`` event.
+
+``depart -> [vehicle] {**defaults}``
+  | *once*
+  | Sent when a vehicle departs from this Station. ``vehicle`` will be the attributes of the vehicle that departed.
+
+``arrive -> [vehicle] {**defaults}``
+  | *once*
+  | Sent when a vehicle arrives at this Station. ``vehicle`` will be the attributes of the vehicle that arrived.
+
+``approach -> [vehicle, distance_in_stops] {**defaults}``
+  | *heartbeat*
+  | Sent when a vehicle is within a certain number of stops from this Station. ``vehicle`` will be the attributes of the vehicle that is approaching. ``distance_in_stops`` will be the number of stops the vehicle is scheduled to make before arriving at this Station. The default maximum distance is 3.
+  |
+  | Once an ``arrive`` event has been published for a Vehicle at this Station, no more ``approach`` events will be published until the vehicle has departed and is within the maximum distance of this Station again. 
+
+Route Topics
+--------------
+
+``update -> [route] {**defaults}``
+  | *hearbeat*
+  | Provides ``route`` as a hash of new attributes for a Route object. The attributes given in this hash will *always* be enough to create a new Route from scratch.
+
+``activate -> [route] {**defaults}``
+  | *once*
+  | Sent when a Route becomes publicly visible. ``route`` will be an attributes hash equivalent to that in the ``update`` event.
+
+``deactivate -> [route] {**defaults}``
+  | *once*
+  | Sent when a Route stops being publicly visible. ``route`` will be an attributes hash equivalent to that in the ``update`` event.
+
+``vehicle_update -> [vehicle] {**defaults}``
+  | *heartbeat*
+  | Provides ``vehicle`` as a hash of attributes for a Vehicle object that is currently traveling on this Route.
+
+Agency Topics
+--------------
+
+``agency.vehicles -> [*vehicles]``
+  | *rpc*
+  | Retrieve the list of Vehicles that are currently active in the system.
+
+``agency.stations(location=nil) -> [*stations]``
+  | *rpc*
+  | Retrieve the list of Stations that are currently active in the system.
+
+``agency.routes -> [*routes]``
+  | *rpc*
+  | Retrieve the list of Routes that are currently active in the system.
+
+Meta Topics
+--------------
+
+``meta.last_event(topic, originator) -> [args, kwargs]``
+  | *rpc*
+  | Retrieve the last event sent to ``topic`` by ``originator``.
