@@ -78,7 +78,7 @@ Agency Topics
   | *rpc*
   | Retrieve the list of Vehicles that are currently active in the system.
 
-``agency.stations(location=nil) -> [*stations]``
+``agency.stations -> [*stations]``
   | *rpc*
   | Retrieve the list of Stations that are currently active in the system.
 
