@@ -44,11 +44,11 @@ Station Topics
 
 ``arrive -> [vehicle] {**defaults}``
   | *once*
-  | *(pending review)* Sent when a vehicle arrives at this Station. ``vehicle`` will be the attributes of the vehicle that arrived.
+  | *(deprecated)* Sent when a vehicle arrives at this Station. ``vehicle`` will be the attributes of the vehicle that arrived.
 
 ``approach -> [vehicle, distance_in_stops] {**defaults}``
   | *heartbeat*
-  | Sent when a vehicle is within a certain number of stops from this Station. ``vehicle`` will be the attributes of the vehicle that is approaching. ``distance_in_stops`` will be the number of stops the vehicle is scheduled to make before arriving at this Station. The default maximum distance is 3.
+  | *(deprecated)* Sent when a vehicle is within a certain number of stops from this Station. ``vehicle`` will be the attributes of the vehicle that is approaching. ``distance_in_stops`` will be the number of stops the vehicle is scheduled to make before arriving at this Station. The default maximum distance is 3.
   |
   | After a ``depart`` event for a Vehicle, no more ``approach`` event from that Vehicle will be sent until it reaches the maximum distance again (performs a loop).
 
