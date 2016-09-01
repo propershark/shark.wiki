@@ -11,7 +11,7 @@ Vehicle Topics
 --------------
 
 ``update -> [vehicle] {**defaults}``
-  | *heartbeat*
+  | *heartbeat (5s)*
   | Provides ``vehicle`` as a hash of new attributes for a Vehicle object. The attributes given in this hash will *always* be enough to create a new Vehicle from scratch.
 
 ``activate -> [vehicle] {**defaults}``
@@ -27,7 +27,7 @@ Station Topics
 --------------
 
 ``update -> [station] {**defaults}``
-  | *heartbeat*
+  | *heartbeat (24h)*
   | Provides ``station`` as a hash of new attributes for a Station object. The attributes given in this hash will *always* be enough to create a new Station from scratch.
 
 ``activate -> [station] {**defaults}``
@@ -56,7 +56,7 @@ Route Topics
 --------------
 
 ``update -> [route] {**defaults}``
-  | *hearbeat*
+  | *hearbeat (4h)*
   | Provides ``route`` as a hash of new attributes for a Route object. The attributes given in this hash will *always* be enough to create a new Route from scratch.
 
 ``activate -> [route] {**defaults}``
